@@ -1,0 +1,91 @@
+@font-face {
+  font-family: Geist;
+  src: url('../assets/fonts/Geist-Variable-Bj2R_7yk.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  font-feature-settings: 'ss01' 1;
+}
+@font-face {
+  font-family: Geist;
+  src: url('../assets/fonts/Geist-Italic-Variable-B73BBqMU.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  font-feature-settings: 'ss01' 1;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../assets/fonts/GeistMono-Variable-Dispecij.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #app { width: 100%; height: 100%; margin: 0; }
+
+body {
+  overscroll-behavior: none;
+  line-height: 1;
+  font-family: var(--font-family);
+  font-size: var(--font-size--md);
+  font-weight: var(--font-weight--regular);
+  color: var(--color--text--shade-1);
+  background-color: var(--color--background--light-2);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+input, textarea, select { font: inherit; color: inherit; user-select: text; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible { outline: 2px solid var(--color--pink-400); outline-offset: 2px; }
+
+/* İnce kaydırma çubukları */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color--white-alpha-200); border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--color--white-alpha-300); background-clip: content-box; border: 2px solid transparent; }
+[data-theme=light] ::-webkit-scrollbar-thumb { background: var(--color--black-alpha-200); background-clip: content-box; }
+
+/* --- Düğmeler (n8n düğme varyantları: solid/brand, outline, ghost) --- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing--2xs);
+  height: 32px; padding: 0 var(--spacing--sm);
+  font-size: var(--font-size--sm); font-weight: var(--font-weight--medium);
+  border-radius: var(--radius--full); border: 1px solid transparent;
+  transition: background-color var(--duration--snappy) var(--easing--ease-out), border-color var(--duration--snappy) var(--easing--ease-out), transform var(--duration--snappy) var(--easing--spring), box-shadow var(--duration--snappy);
+  white-space: nowrap;
+}
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; }
+.btn-brand { background: var(--background--brand); color: var(--color--neutral-950); }
+.btn-brand:hover:not(:disabled) { background: var(--background--brand--hover); }
+.btn-brand:active:not(:disabled) { background: var(--background--brand--active); }
+.btn-outline { border-color: var(--border-color--strong); color: var(--color--text--shade-1); }
+.btn-outline:hover:not(:disabled) { background: var(--background--hover); border-color: var(--border-color--stronger); }
+.btn-ghost:hover:not(:disabled) { background: var(--background--hover); }
+.btn-icon { width: 32px; padding: 0; border-radius: var(--radius--xs); }
+
+.badge-preview {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 var(--spacing--2xs);
+  border: 1px dashed var(--border-color--stronger); border-radius: var(--radius--3xs);
+  font-size: var(--font-size--2xs); font-weight: var(--font-weight--medium);
+}
+
+.input {
+  height: 32px; padding: 0 var(--spacing--xs); border-radius: var(--radius--xs);
+  border: 1px solid var(--border-color); background: transparent; outline: none;
+  font-size: var(--font-size--sm);
+  transition: border-color var(--duration--snappy) var(--easing--ease-out), box-shadow var(--duration--snappy);
+}
+.input:hover { border-color: var(--border-color--stronger); }
+.input:focus { border-color: var(--color--pink-400); box-shadow: 0 0 0 1px var(--color--pink-400); }
+.input::placeholder { color: var(--text-color--subtler); }
+
+.page { padding: var(--spacing--lg) var(--spacing--xl) var(--spacing--2xl); overflow-x: hidden; overflow-y: auto; height: 100%; }
+.page-inner { max-width: 1144px; margin: 0 auto; }

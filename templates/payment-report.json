@@ -1,0 +1,95 @@
+{
+  "name": "Ödeme raporu (Gmail · Drive · Google Play)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5ab00000-0000-4000-8000-000000000001",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "months", "monthsInterval": 1, "triggerAtDayOfMonth": 1, "triggerAtHour": 9, "triggerAtMinute": 0 }
+          ]
+        }
+      },
+      "id": "5ab00000-0000-4000-8000-000000000002",
+      "name": "Her ayın 1'i 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 224]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "odeme-raporu",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "5ab00000-0000-4000-8000-000000000003",
+      "name": "Rapor isteği (Nex)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 448],
+      "webhookId": "odeme-raporu"
+    },
+    {
+      "parameters": {
+        "output": "report",
+        "period": "",
+        "upcomingDays": 14,
+        "includeStored": true,
+        "saveEvidence": true,
+        "options": {}
+      },
+      "id": "5ab00000-0000-4000-8000-000000000004",
+      "name": "Payment Report",
+      "type": "n8n-nodes-base.paymentReport",
+      "typeVersion": 1,
+      "position": [272, 224]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "5ab00000-0000-4000-8000-000000000005",
+      "name": "Telegram'a gönder",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [544, 224],
+      "disabled": true,
+      "notes": "Kapalı gelir: kendi Telegram bot kimlik bilginizi (Credentials → Telegram API) seçip Chat ID yazdıktan sonra etkinleştirin (D)."
+    },
+    {
+      "parameters": {
+        "content": "## Ödeme raporu\nGmail ödeme/yenileme makbuzları, Google Drive faturaları ve Google Play makbuzları **Abonelikler** ekranından içe aktarılan kanıtlardan birleştirilir; tekrarlar ayıklanır, para birimi başına aylık toplam ve yaklaşan ödemeler üretilir.\n\n**Bağlanması bekleniyor:** bu sürümde Gmail/Drive OAuth yok. Google Play kişisel ödeme geçmişi genel API ile okunamaz; Play makbuzları Gmail e-postalarından okunur.\n\nNex/Hermes: `GET /webhook/odeme-raporu` → yanıttaki `text`.",
+        "height": 340,
+        "width": 520,
+        "color": 5
+      },
+      "id": "5ab00000-0000-4000-8000-000000000009",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-40, -380]
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": { "main": [[{ "node": "Payment Report", "type": "main", "index": 0 }]] },
+    "Her ayın 1'i 09:00": { "main": [[{ "node": "Payment Report", "type": "main", "index": 0 }]] },
+    "Rapor isteği (Nex)": { "main": [[{ "node": "Payment Report", "type": "main", "index": 0 }]] },
+    "Payment Report": { "main": [[{ "node": "Telegram'a gönder", "type": "main", "index": 0 }]] }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}

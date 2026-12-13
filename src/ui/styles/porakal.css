@@ -1,0 +1,37 @@
+/* Porakal Otomasyon — portakal teması. tokens.css'teki n8n renk basamaklarının üstüne yazılır; anlamsal değişkenler (--background--brand, --text-color …) aynı kalır. */
+:root{
+  /* Marka: pembe basamakları portakala çevrilir */
+  --color--pink-50:oklch(97.5% 0.02 70);
+  --color--pink-100:oklch(95.2% 0.045 68);
+  --color--pink-150:oklch(92.8% 0.07 65);
+  --color--pink-200:oklch(90% 0.095 62);
+  --color--pink-250:oklch(87.5% 0.115 60);
+  --color--pink-300:oklch(84.5% 0.14 58);
+  --color--pink-400:oklch(78.5% 0.17 55);
+  --color--pink-500:oklch(72.5% 0.185 52);
+  --color--pink-600:oklch(65% 0.19 47);
+  --color--pink-700:oklch(56% 0.17 43);
+  --color--pink-800:oklch(42% 0.125 42);
+  --color--pink-900:oklch(27% 0.08 42);
+  --color--pink-950:oklch(19% 0.055 42);
+  /* Nötrler: hafif sıcak (kehribar) ton */
+  --color--neutral-50:oklch(98.51% 0.006 65);
+  --color--neutral-100:oklch(97.02% 0.0078 65);
+  --color--neutral-150:oklch(95.51% 0.0081 65);
+  --color--neutral-200:oklch(92.19% 0.0086 65);
+  --color--neutral-250:oklch(90.67% 0.0089 65);
+  --color--neutral-300:oklch(88.53% 0.0092 65);
+  --color--neutral-400:oklch(79.21% 0.0108 65);
+  --color--neutral-500:oklch(68.3% 0.012 65);
+  --color--neutral-600:oklch(55.55% 0.012 65);
+  --color--neutral-700:oklch(38.67% 0.0104 65);
+  --color--neutral-800:oklch(31.71% 0.0093 65);
+  --color--neutral-900:oklch(26.86% 0.0085 65);
+  --color--neutral-950:oklch(20.46% 0.0074 65);
+  --color--neutral-125:#f8f3ec;
+  --color--neutral-white:#fffdfa;
+  --color--secondary:var(--color--purple-600);
+  /* Porakal imzası */
+  --porakal--glow:0 8px 28px -10px oklch(72.5% .185 52 / .55);
+  --porakal--radius-card:14px;
+}

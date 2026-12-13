@@ -1,0 +1,72 @@
+{
+  "name": "Video/Repo Öğrenme",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ogren",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "5f0c3a52-8d1e-4c47-9b6a-1f2d3e4a5b61",
+      "name": "Öğrenme bağlantısı",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 0],
+      "webhookId": "ogren"
+    },
+    {
+      "parameters": {
+        "public": false,
+        "options": {}
+      },
+      "id": "8a7b6c5d-4e3f-4a2b-9c1d-0e9f8a7b6c52",
+      "name": "When chat message received",
+      "type": "n8n-nodes-base.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 224]
+    },
+    {
+      "parameters": {
+        "sourceUrl": "={{ $json.sourceUrl ?? $json.url ?? $json.body?.url ?? $json.chatInput ?? $json.text }}",
+        "sourceType": "auto",
+        "language": "tr",
+        "outputMode": "summary",
+        "maxDurationSec": 900,
+        "keepArtifact": false,
+        "options": {}
+      },
+      "id": "c3d4e5f6-a7b8-4c9d-8e0f-1a2b3c4d5e63",
+      "name": "Media Learning",
+      "type": "n8n-nodes-base.mediaLearning",
+      "typeVersion": 1,
+      "position": [272, 112]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "f1", "name": "output", "value": "={{ $json.output }}", "type": "string" },
+            { "id": "f2", "name": "status", "value": "={{ $json.status }}", "type": "string" },
+            { "id": "f3", "name": "sourceUrl", "value": "={{ $json.sourceUrl }}", "type": "string" },
+            { "id": "f4", "name": "hermesMemory", "value": "={{ $json.hermesMemory }}", "type": "string" },
+            { "id": "f5", "name": "historyId", "value": "={{ $json.historyId }}", "type": "number" }
+          ]
+        },
+        "options": { "ignoreConversionErrors": true }
+      },
+      "id": "d4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f74",
+      "name": "Yanıt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [496, 112]
+    }
+  ],
+  "connections": {
+    "Öğrenme bağlantısı": { "main": [[{ "node": "Media Learning", "type": "main", "index": 0 }]] },
+    "When chat message received": { "main": [[{ "node": "Media Learning", "type": "main", "index": 0 }]] },
+    "Media Learning": { "main": [[{ "node": "Yanıt", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

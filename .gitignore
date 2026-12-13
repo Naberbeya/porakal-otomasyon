@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-electron/
+release/
+ref/bundle/
+.DS_Store
+src/ui/styles/tokens.css
+ref/analysis/
+ref/jsapp/
+e2e/out/
+src/engine/luxon-src.ts

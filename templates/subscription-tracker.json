@@ -1,0 +1,79 @@
+{
+  "name": "Abonelik takibi (yeni · yaklaşan · başarısız)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5ab00000-0000-4000-8000-000000000011",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "days", "daysInterval": 1, "triggerAtHour": 9, "triggerAtMinute": 0 }
+          ]
+        }
+      },
+      "id": "5ab00000-0000-4000-8000-000000000012",
+      "name": "Her gün 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 224]
+    },
+    {
+      "parameters": {
+        "alertTypes": ["new", "upcoming", "failed"],
+        "upcomingDays": 3,
+        "skipNotified": true,
+        "markNotified": true,
+        "options": {}
+      },
+      "id": "5ab00000-0000-4000-8000-000000000013",
+      "name": "Subscription Tracker",
+      "type": "n8n-nodes-base.subscriptionTracker",
+      "typeVersion": 1,
+      "position": [272, 112]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "5ab00000-0000-4000-8000-000000000014",
+      "name": "Telegram'a gönder",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [544, 112],
+      "disabled": true,
+      "notes": "Kapalı gelir: kendi Telegram bot kimlik bilginizi (Credentials → Telegram API) seçip Chat ID yazdıktan sonra etkinleştirin (D)."
+    },
+    {
+      "parameters": {
+        "content": "## Abonelik takibi\nYeni aboneliği algılar, ilk/son ödeme ve sonraki yenileme tarihini izler; 3 gün içinde yenilenecek ve başarısız ödemeler için her uyarıyı **bir kez** üretir (`text`).\n\nTelegram düğümü kapalı gelir: kendi bot kimlik bilginizi seçip etkinleştirin. Hiçbir abonelik otomatik iptal edilmez; iptal için Abonelikler → İptal akışını aç (resmi sayfa).",
+        "height": 320,
+        "width": 520,
+        "color": 5
+      },
+      "id": "5ab00000-0000-4000-8000-000000000019",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-40, -380]
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": { "main": [[{ "node": "Subscription Tracker", "type": "main", "index": 0 }]] },
+    "Her gün 09:00": { "main": [[{ "node": "Subscription Tracker", "type": "main", "index": 0 }]] },
+    "Subscription Tracker": { "main": [[{ "node": "Telegram'a gönder", "type": "main", "index": 0 }]] }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}
